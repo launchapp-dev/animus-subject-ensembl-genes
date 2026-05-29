@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-ensembl-genes"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Ensembl genes subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-ensembl-genes"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "ensembl.gene/list",
+  "ensembl.gene/get",
+  "ensembl.gene/schema",
+  "health/check",
+]
+subject_kinds = ["ensembl.gene"]
+
+[[env]]
+key = "ENSEMBL_SYMBOL"
+description = "Optional Ensembl gene symbol query. Defaults to BRCA2."
+required = false
+
+[[env]]
+key = "ENSEMBL_SPECIES"
+description = "Optional Ensembl species name or alias. Defaults to homo_sapiens."
+required = false
+
+[[env]]
+key = "ENSEMBL_API_URL"
+description = "Optional Ensembl REST API base URL. Defaults to https://rest.ensembl.org."
+required = false
+
+[[env]]
+key = "ENSEMBL_LOCAL_QUERY"
+description = "Optional local text query applied to genes after fetch."
+required = false
+
+[[env]]
+key = "ENSEMBL_LIMIT"
+description = "Optional maximum gene count from 1 to 50. Defaults to 10."
+required = false
+
+[[env]]
+key = "ENSEMBL_EXPAND"
+description = "Optional boolean to expand lookup/id responses with transcripts and exons. Defaults to false."
+required = false
